@@ -2,8 +2,8 @@
 @import 'tw-animate-css';
 @import 'shadcn-svelte/tailwind.css';
 @import '@fontsource-variable/inter';
-@import "@fontsource-variable/public-sans";
-@import "@fontsource-variable/geist-mono";
+@import '@fontsource-variable/public-sans';
+@import '@fontsource-variable/geist-mono';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -77,7 +77,7 @@
 }
 
 @theme inline {
-  --breakpoint-xs: 30rem;
+	--breakpoint-xs: 30rem;
 
 	--font-sans: 'Public Sans Variable', sans-serif;
 	--color-sidebar-ring: var(--sidebar-ring);
@@ -126,16 +126,26 @@
 	* {
 		@apply border-border outline-ring/50;
 	}
-	html, body {
+	h1,
+	h2,
+	h3,
+	h4,
+	h5 {
+		@apply tracking-tighter;
+	}
+	html,
+	body {
 		@apply h-full;
 	}
 	body {
 		@apply bg-background text-foreground;
 	}
 	html {
+	  @apply scroll-smooth;
 		@apply font-sans;
+		scrollbar-width: none;
 	}
 	button {
-    cursor: pointer;
+		cursor: pointer;
 	}
 }

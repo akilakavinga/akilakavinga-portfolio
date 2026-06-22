@@ -1,37 +1,50 @@
 <script lang="ts">
-	import { Technologies } from '$features/technologies';
-	import Curtain from '$lib/components/curtain.svelte';
+	import { Technologies } from '$sections/technologies';
+	import Section from '$sections/global/section.svelte';
+	import { Curtain, Logo } from '$sections/global';
+	import { Hero } from '$sections/hero';
 </script>
 
 <Curtain />
-<main class="h-full px-4 border-2 border-border max-w-7xl flex flex-col mx-auto">
-	<section class="sticky py-5! top-0 bg-background">
-		<h1 class="inline text-6xl font-light tracking-tighter">akila</h1>
-		<span class="text-muted-foreground tracking-wide">.dev</span>
-	</section>
-	<section class="h-[300px]">
-	</section>
-	<section class="h-full space-y-6">
-		<header class="space-y-2">
-			<h1 class="text-5xl font-base font-light tracking-tighter">Current Technologies</h1>
-			<p class="text-muted-foreground max-w-3xl">
-				I'm proficient in a range of modern technologies that empower me to build highly functional
-				solutions. These are some of my main technologies.
-			</p>
-		</header>
-		<Technologies />
-	</section>
+<main class="relative h-full">
+	<div class="w-full h-screen flex flex-col">
+		<Section></Section>
+
+		<Section class="flex-1 px-0">
+		  {#snippet child()}
+  			<Hero />
+			{/snippet}
+		</Section>
+
+		<Section></Section>
+	</div>
+
+	<Section id="current-technologies">
+		<article class="space-y-5">
+			<header class="space-y-2">
+				<h1 class="text-5xl font-light">Current Technologies</h1>
+				<p class="text-muted-foreground max-w-3xl">
+					I'm proficient in a range of modern technologies that empower me to build highly
+					functional solutions. These are some of my main technologies.
+				</p>
+			</header>
+			<Technologies />
+		</article>
+	</Section>
+
+	<Section id="projects">
+		<article class="space-y-5">
+			<header class="space-y-2">
+				<h1 class="text-5xl font-light">Projects</h1>
+				<p class="text-muted-foreground max-w-3xl">
+					I'm proficient in a range of modern technologies that empower me to build highly
+					functional solutions. These are some of my main technologies.
+				</p>
+			</header>
+			<!-- TODO: Projects Here -->
+		</article>
+	</Section>
+
+	<Section class="h-screen"></Section>
+	<Section class="border-b-0"></Section>
 </main>
-
-<style>
-	section {
-		padding: 2rem 2rem;
-		--bw: 2px;
-		border-style: solid;
-		border-color: var(--color-border);
-
-		&:not(:last-child) {
-			border-bottom-width: var(--bw);
-		}
-	}
-</style>

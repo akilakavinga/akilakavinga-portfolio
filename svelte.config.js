@@ -13,6 +13,7 @@ const config = {
 		// See https://svelte.dev/docs/kit/adapters for more information about adapters.
     alias: {
       "$features": "src/features",
+      "$sections": "src/sections",
       "$db": "src/lib/server/db/index.js",
       "$auth": "src/lib/server/auth.js",
 		},

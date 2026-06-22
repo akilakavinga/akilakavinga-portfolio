@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { mode, setMode, toggleMode } from 'mode-watcher';
-	import { Kbd } from './ui/kbd';
+	import { mode, toggleMode } from 'mode-watcher';
 	import type { Attachment } from 'svelte/attachments';
 	import { sleep } from '$lib/utils';
 	import { untrack } from 'svelte';
+	import { Kbd } from '$lib/components/ui/kbd';
 
-	const MS = 1000;
+	const MS = 200;
 	let triggered = $state(false);
 	let isPressing = $state(false);
 
@@ -48,16 +48,16 @@
 
 <div {@attach curtainAttach} style:--t="{MS}ms" class="curtain"></div>
 <pre
-	class="absolute text-sm text-muted-foreground opacity-70 bottom-5 right-5">Press <Kbd
+	class="fixed text-xs z-100 text-muted-foreground opacity-30 bottom-5 right-5">Press <Kbd
 	  class={[isPressing && "bg-muted-foreground text-muted"]}
 		>D</Kbd
 	> to change theme</pre>
 
 <style>
 	:global(.curtain) {
-		position: absolute;
+		position: fixed;
 		inset: 0;
-		z-index: 1000;
+		z-index: 2000;
 		opacity: 0;
 		pointer-events: none;
 		user-select: none;
