@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Technology } from '$lib/consts';
 	import { cn } from '$lib/utils';
+	import NoiseOverlay from '$sections/global/noise-overlay.svelte';
 	import type { Snippet } from 'svelte';
 
 	interface TechnologyProps {
@@ -17,7 +18,7 @@
 
 <li
 	style:--theme={tech.theme}
-	class={cn('dark:bg-sidebar bg-accent group py-2.5 px-3 gap-5 grid grid-cols-[auto_1fr] items-center', className)}
+	class={cn('relative dark:bg-sidebar bg-accent group py-2.5 px-3 gap-5 grid grid-cols-[auto_1fr] items-center', className)}
 >
 	{const betterAuthCss = tech.name === 'Better-auth' ? 'dark:invert' : ''}
 	<img src={tech.iconUrl} alt={tech.name} width={30} class={['object-contain', betterAuthCss]} />
@@ -26,6 +27,7 @@
 		<p class="whitespace-nowrap text-sm text-muted-foreground font-light">{tech.description}</p>
 	</div>
 	{@render children?.()}
+	<NoiseOverlay opacity={0.75} blendMode="overlay"/>
 </li>
 
 <style>

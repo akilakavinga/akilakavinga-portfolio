@@ -26,12 +26,14 @@
   {#if isMounted}
   	<nav class:scrolled={isScrolled} in:fade>
      <div class="flex-1">
-     		<Logo href="/#" />
+     		<Logo href="/#" class={[!isScrolled && 'text-white']} />
      </div>
   		<ul class="flex gap-5">
   			{#each links as { route, href } (route)}
   				<li>
-            <AnimatedLink {href}>
+            <AnimatedLink class={[
+              !isScrolled && 'text-muted-hero hover:text-white'
+            ]} {href}>
               <span>{route}</span>
             </AnimatedLink>
   				</li>
@@ -62,7 +64,7 @@
 	}
 
 	nav:global(.scrolled) {
-    padding-block: 1rem;
+    /*padding-block: 1rem;*/
 		background-color: var(--color-background);
 		width: 97%;
 		border: 1px solid var(--color-border);

@@ -120,6 +120,10 @@
 	--radius-4xl: calc(var(--radius) * 2.6);
 	--font-heading: 'Geist Mono Variable', monospace;
 	--font-mono: 'Geist Mono Variable', monospace;
+	--color-hero: #ff3c00;
+	/*--color-hero: hsl(205 100% 40%);*/
+	--color-muted-hero: hsl(from var(--color-hero) h 50% 75%);
+	--color-dark-hero: hsl(from var(--color-hero) h 50% 12%);
 }
 
 @layer base {

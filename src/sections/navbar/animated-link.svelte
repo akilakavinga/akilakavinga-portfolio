@@ -1,9 +1,10 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { cn } from '$lib/utils';
 	import type { HTMLAnchorAttributes } from 'svelte/elements';
 
 	let tag: HTMLSpanElement | undefined = $state();
-	let { children, href, ...restProps }: HTMLAnchorAttributes = $props();
+	let { children, href, class: className, ...restProps }: HTMLAnchorAttributes = $props();
 
 	const innerText = $derived(tag ? tag.innerText : '');
 </script>
@@ -11,7 +12,7 @@
 <span class="hidden select-none pointer-events-none" aria-hidden="true" bind:this={tag}>{@render children?.()}</span>
 
 <a
-	class="text-muted-foreground transition-colors hover:text-foreground flex relative overflow-clip"
+	class={cn("text-muted-foreground transition-colors hover:text-foreground flex relative overflow-clip", className)}
 	{...restProps}
 	href={resolve(href as `/#${string}`)}
 >

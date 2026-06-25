@@ -18,7 +18,7 @@
 
 <style>
 	:global(.svelte-tech) {
-		--lightness: 97;
+		--lightness: 94;
 
 		background-color: hsl(from var(--theme) h s var(--lightness));
 	}

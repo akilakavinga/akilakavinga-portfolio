@@ -1,5 +1,6 @@
 <script lang='ts'>
 	import { resolve } from "$app/paths";
+	import { cn } from "$lib/utils";
 	import type { HTMLAttributes } from "svelte/elements";
 
   let {
@@ -9,7 +10,9 @@
   }: HTMLAttributes<HTMLAnchorElement> & {href?: string} = $props();
 </script>
 
-<a href={resolve(href as `/#${string}`)} {...restProps} class={className}>
-  <h1 class="inline text-5xl font-light">akila</h1>
-  <span class="text-muted-foreground text-sm tracking-wide">.dev</span>
+<a href={resolve(href as `/#${string}`)} {...restProps} class={cn(
+  "inline tracking-tighter text-5xl font-light",
+  className
+)}>
+  ak.
 </a>
