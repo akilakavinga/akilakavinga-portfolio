@@ -17,9 +17,8 @@
 	href={resolve(href as `/#${string}`)}
 >
 	{#each innerText.split('') as letter, i (i + letter)}
-		<span class="relative stagger" style:--n={i}>
-			<span>{letter}</span>
-			<span class="absolute left-0 -bottom-6">{letter}</span>
+		<span class="stagger" style:--n={i}>
+			{letter}
 		</span>
 	{/each}
 </a>
@@ -28,6 +27,7 @@
 	a {
 		.stagger {
 			--duration: 500ms;
+			text-shadow: 0 3ex 0 var(--color-white);
 			transition: transform var(--duration) cubic-bezier(0.23, 1, 0.32, 1)
 				calc((var(--duration) * 0.01) * var(--n));
 		}

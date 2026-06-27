@@ -1,34 +1,29 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
 	import { Logo } from '$sections/global';
-	import { onMount } from 'svelte';
-	import { fade } from 'svelte/transition';
 	import AnimatedLink from './animated-link.svelte';
+	import type { HTMLAttributes } from 'svelte/elements';
 
 	type Link = { route: string; href: `/#${string}` };
 	const links: Link[] = [
 		{ route: 'Technologies', href: "/#current-technologies" },
-		{ route: 'Projects', href: '/#projects' }
+		{ route: 'Projects', href: '/#projects' },
+		{ route: 'Contact', href: '/#contact-me' }
 	];
 
-
-	let isMounted = $state(false)
 	let scrollY = $state(0);
 	const isScrolled = $derived(scrollY > 50)
-	onMount(() => {
-	  isMounted = true
-	})
+
+	let {class: className, ...restProps}: HTMLAttributes<HTMLElement> = $props()
 </script>
 
 <svelte:window bind:scrollY/>
 
 <header class="fixed mt-8 grid place-items-center px-10 w-full top-0">
-  {#if isMounted}
-  	<nav class:scrolled={isScrolled} in:fade>
+  	<nav class={className} class:scrolled={isScrolled} {...restProps}>
      <div class="flex-1">
      		<Logo href="/#" class={[!isScrolled && 'text-white']} />
      </div>
-  		<ul class="flex gap-5">
+  		<ul class="flex gap-6 items-center">
   			{#each links as { route, href } (route)}
   				<li>
             <AnimatedLink class={[
@@ -38,15 +33,15 @@
             </AnimatedLink>
   				</li>
   			{/each}
-  			<li>Get in touch</li>
+  			<li>
+     </li>
   		</ul>
   	</nav>
-	{/if}
 </header>
 
 <style>
 	header {
-		z-index: 1000;
+		z-index: 1002;
 	}
 	nav {
 		width: 100%;

@@ -3,29 +3,42 @@
 	import Section from '$sections/global/section.svelte';
 	import { Curtain } from '$sections/global';
 	import { Hero } from '$sections/hero';
+	import copy from '$lib/data.json';
+	import { onMount } from 'svelte';
+	import { Loader } from '$sections/loader';
+
+	let isMounted = $state(false);
+	onMount(() => {
+		isMounted = true;
+	});
 </script>
 
 <Curtain />
+{#if !isMounted}
+  <Loader />
+{/if}
 <main class="relative h-full">
 	<div class="w-full h-screen flex flex-col">
 		<Section></Section>
 
 		<Section class="flex-1 px-0">
 			{#snippet child()}
-				<Hero />
+  			{#if isMounted}
+  					<Hero />
+  			{/if}
 			{/snippet}
 		</Section>
 
 		<Section></Section>
 	</div>
 
+	{#if isMounted}
 	<Section id="current-technologies">
 		<article class="space-y-5">
 			<header class="space-y-2">
-				<h1 class="text-5xl font-light">Current Technologies</h1>
+				<h1 class="text-5xl font-light">{copy.technologies.heading}</h1>
 				<p class="text-muted-foreground max-w-3xl">
-					I'm proficient in a range of modern technologies that empower me to build highly
-					functional solutions. These are some of my main technologies.
+					{copy.technologies.support}
 				</p>
 			</header>
 			<Technologies />
@@ -60,4 +73,5 @@
 
 	<Section class="h-screen"></Section>
 	<Section class="border-b-0"></Section>
+	{/if}
 </main>

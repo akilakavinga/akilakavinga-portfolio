@@ -48,9 +48,6 @@ async function matrixify(e: HTMLSpanElement, from: string, pending: Set<number>,
 }
 
 async function dematrixify(e: HTMLSpanElement, to: string, pending: Set<number>, isCancelled: () => boolean) {
-	for (let i = 0; i < to.length; i++) {
-		if (characterSet.has(to[i].toLowerCase())) pending.add(i);
-	}
 
 	while (pending.size > 0) {
 		if (isCancelled()) return;
@@ -62,12 +59,31 @@ async function dematrixify(e: HTMLSpanElement, to: string, pending: Set<number>,
 
 	if (!isCancelled()) e.textContent = to;
 }
+
+async function intro(e: HTMLSpanElement, to: string, pending: Set<number>) {
+  const eligible = [];
+	for (let i = 0; i < to.length; i++) {
+		if (characterSet.has(to[i].toLowerCase())) eligible.push(i);
+	}
+
+	for (const idx of shuffle(eligible)) {
+		pending.add(idx);
+	}
+
+	e.textContent = render(to, pending)
+
+	dematrixify(e, to, pending, () => false)
+}
+
 export const matrixEffect: Attachment<HTMLSpanElement> = (e) => {
 	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-	let runId = 0;
 	const originalContent = e.textContent;
 	const pending = new Set<number>()
+
+	// intro(e, originalContent, pending)
+
+	let runId = 0;
 
 	function run() {
 		const id = ++runId;
