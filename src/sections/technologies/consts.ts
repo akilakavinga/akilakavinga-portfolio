@@ -20,5 +20,5 @@ export const otherTechnologies: Technology[] = [
   {name: 'Drizzle', description: 'ORM', iconUrl: IMG_URL_PREFIX+"drizzle.png", theme: "#b6df47"},
   {name: 'Neon', description: 'PostgreSQL Database', iconUrl: IMG_URL_PREFIX+"neon.png", theme: "#63f555"},
   {name: 'Turso', description: 'SQLite Database', iconUrl: IMG_URL_PREFIX+"turso.png", theme: "#4ff2ce"},
-  {name: 'Better-auth', description: 'Auth Provider', iconUrl: IMG_URL_PREFIX+"better-auth.png", theme: "#ffffff"},
+  {name: 'Better-auth', description: 'Auth Provider', iconUrl: IMG_URL_PREFIX+"better-auth-light.png", theme: "#ffffff"},
   ] as const

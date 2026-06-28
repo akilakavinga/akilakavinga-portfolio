@@ -44,7 +44,7 @@
 		z-index: 1002;
 	}
 	nav {
-		width: 100%;
+		width: min(100%, 1440px);
 		display: flex;
 		align-items: center;
 		justify-content: between;
@@ -53,15 +53,13 @@
 
 		transition:
 			background-color 100ms ease-in,
-			width 250ms ease-in-out 250ms,
-			padding 250ms ease-in-out,
-			border 100ms ease-in-out;
+			width 250ms ease-in-out 250ms;
 	}
 
 	nav:global(.scrolled) {
     /*padding-block: 1rem;*/
 		background-color: var(--color-background);
-		width: 97%;
+		width: min(97%, 1396.8px);
 		border: 1px solid var(--color-border);
 	}
 </style>

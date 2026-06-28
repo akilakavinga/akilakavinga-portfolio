@@ -3,24 +3,21 @@
 	import { Navbar } from '$sections/navbar';
 	import { hero as HeroData } from '$lib/data.json';
 	import Button from '$lib/components/ui/button/button.svelte';
-	import { matrixEffect } from '$features/attachments/matrix-effect';
-	import { hopEffect } from '$features/attachments/hop-effect';
+	import { hopEffect, scrambleEffect } from '$features/attachments';
+	import { dev } from '$app/environment';
 
-	const HEADING_DELAY_MS = 500;
+	const HEADING_DELAY_MS = dev ? 0 : 500;
 </script>
 
 {#snippet matrixText(text: string)}
-	<span class=" text-muted-hero uppercase font-mono font-light text-sm">
+	<span {@attach scrambleEffect} class="text-muted-hero uppercase font-mono font-light text-sm">
 		{text}
 	</span>
-	<!-- <span {@attach matrixEffect} class="text-muted-hero uppercase font-mono font-light text-sm">
-		{text}
-	</span> -->
 {/snippet}
 
 <article
 	style:--fade-in-delay={`${HEADING_DELAY_MS * 5}ms`}
-	class="w-full relative px-15 flex-1 flex flex-col items-center justify-center"
+	class="w-full max-w-[1440px] mx-auto h-full relative px-15 flex-1 flex flex-col items-center justify-center"
 >
 	<div class="grid grid-cols-5 px-15 w-full absolute bottom-0 right-5"></div>
 	<Navbar class="fade-in" />
@@ -39,9 +36,6 @@
 		>
 			{HeroData.heading}
 		</h1>
-		<!-- <h1 class="max-w-[780px] text-white text-8xl font-semibold -ml-1.5">
-			{HeroData.heading}
-		</h1> -->
 		<p class="fade-in opacity-0 text-muted-hero text-justify max-w-sm">
 			{HeroData.support}
 		</p>

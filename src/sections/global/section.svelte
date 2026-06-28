@@ -11,7 +11,7 @@
 </script>
 
 <section class={className} {...restProps}>
-	<div class="space left"></div>
+	<div class="space"></div>
 	{#if child}
 		{@render child()}
 	{:else}
@@ -19,24 +19,21 @@
 			{@render children?.()}
 		</div>
 	{/if}
-	<div class="space right"></div>
+	<div class="space"></div>
 </section>
 
 <style>
 	.space {
 		width: 40px;
-		&.left {
-			border-right-width: 1px;
-		}
-		&.right {
-			border-left-width: 1px;
-		}
 	}
 	.content {
+  	border-inline-width: 1px;
   	position: relative;
 		height: 100%;
 		flex: 1;
 		padding: 1rem 2rem;
+		max-width: 1440px;
+		margin-inline: auto;
 	}
 	section {
 		--bw: 2px;
@@ -45,10 +42,11 @@
 		border-color: var(--color-border);
 		display: flex;
 		position: relative;
-		scroll-margin-top: 115px;
+		background-color: var(--color-background);
+		/*scroll-margin-top: 115px;*/
+		border-bottom-width: var(--bw);
 
 		&:not(:last-child) {
-		border-bottom-width: var(--bw);
 		}
 	}
 </style>

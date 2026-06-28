@@ -40,7 +40,7 @@
   }
   .loading-bar {
     position: relative;
-    height: 5px;
+    height: 7px;
     width: 100%;
 
     &::after {

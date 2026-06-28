@@ -21,9 +21,9 @@
 	class={cn('relative dark:bg-sidebar bg-accent group py-2.5 px-3 gap-5 grid grid-cols-[auto_1fr] items-center', className)}
 >
 	{const betterAuthCss = tech.name === 'Better-auth' ? 'dark:invert' : ''}
-	<img src={tech.iconUrl} alt={tech.name} width={30} class={['object-contain', betterAuthCss]} />
+	<img src={tech.iconUrl} alt={tech.name} width={40} class={['object-contain', betterAuthCss]} />
 	<div>
-		<h3 class="whitespace-nowrap tracking-tight text-lg font-semibold">{tech.name}</h3>
+		<h3 class="whitespace-nowrap tracking-tight font-sans font-semibold">{tech.name}</h3>
 		<p class="whitespace-nowrap text-sm text-muted-foreground font-light">{tech.description}</p>
 	</div>
 	{@render children?.()}

@@ -69,7 +69,7 @@ export const otherTechnologies: Technology[] = [
 	{
 		name: 'Better-auth',
 		description: 'Auth Provider',
-		iconUrl: IMG_URL_PREFIX + 'better-auth.png',
+		iconUrl: IMG_URL_PREFIX + 'better-auth-light.png',
 		theme: '#ffffff'
 	}
 ] as const;
