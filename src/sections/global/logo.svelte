@@ -14,5 +14,5 @@
   "inline tracking-tighter text-5xl font-light",
   className
 )}>
-  ak.
+  ak
 </a>

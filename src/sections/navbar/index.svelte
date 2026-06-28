@@ -13,13 +13,13 @@
 	let scrollY = $state(0);
 	const isScrolled = $derived(scrollY > 50)
 
-	let {class: className, ...restProps}: HTMLAttributes<HTMLElement> = $props()
+	let {class: className, ref = $bindable(), ...restProps}: HTMLAttributes<HTMLElement> & {ref?: HTMLElement} = $props()
 </script>
 
 <svelte:window bind:scrollY/>
 
 <header class="fixed mt-8 grid place-items-center px-10 w-full top-0">
-  	<nav class={className} class:scrolled={isScrolled} {...restProps}>
+  	<nav bind:this={ref} class={className} class:scrolled={isScrolled} {...restProps}>
      <div class="flex-1">
      		<Logo href="/#" class={[!isScrolled && 'text-white']} />
      </div>

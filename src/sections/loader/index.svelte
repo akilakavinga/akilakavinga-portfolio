@@ -7,7 +7,7 @@
 	class="fixed z-10 bg-background inset-0 w-full h-full grid place-items-center"
 >
   <div class="fade-in w-fit">
-    <h1 class="font-sans font-semibold text-7xl">ak.</h1>
+    <h1 class="font-sans font-semibold text-7xl">ak</h1>
       <div class="loading-bar"></div>
     </div>
   </div>

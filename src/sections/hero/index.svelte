@@ -3,14 +3,22 @@
 	import { Navbar } from '$sections/navbar';
 	import { hero as HeroData } from '$lib/data.json';
 	import Button from '$lib/components/ui/button/button.svelte';
-	import { hopEffect, scrambleEffect } from '$features/attachments';
+	import { hopEffect } from '$features/attachments';
 	import { dev } from '$app/environment';
+	import { onMount } from 'svelte';
 
-	const HEADING_DELAY_MS = dev ? 0 : 500;
+	const HEADING_DELAY_MS = dev ? 500 : 500;
+	let navRef: HTMLElement | undefined = $state()
+
+	onMount(async () => {
+		if (window.location.hash) {
+			navRef?.style.setProperty("--fade-in-delay", "0ms")
+		}
+	});
 </script>
 
 {#snippet matrixText(text: string)}
-	<span {@attach scrambleEffect} class="text-muted-hero uppercase font-mono font-light text-sm">
+  <span class="text-muted-hero uppercase font-mono font-light text-sm">
 		{text}
 	</span>
 {/snippet}
@@ -20,7 +28,7 @@
 	class="w-full max-w-[1440px] mx-auto h-full relative px-15 flex-1 flex flex-col items-center justify-center"
 >
 	<div class="grid grid-cols-5 px-15 w-full absolute bottom-0 right-5"></div>
-	<Navbar class="fade-in" />
+	<Navbar bind:ref={navRef} class="fade-in" />
 	<NoiseOverlay opacity={0.75} blendMode="overlay" />
 	<div class="content flex flex-col w-fit gap-2">
 		<div class="fade-in flex gap-3 items-center justify-between">

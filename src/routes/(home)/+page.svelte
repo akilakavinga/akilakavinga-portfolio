@@ -15,7 +15,6 @@
 		if (window.location.hash) {
 			const id = window.location.hash.replace('#', '');
 			const element = document.getElementById(id);
-			console.log(element);
 			if (element) element.scrollIntoView();
 		}
 	});
@@ -44,7 +43,7 @@
 	  {const INITIAL_TOP = 20}
 	  {const OFFSET = 5}
 		  <!-- anchor -->
-				<Section>
+				<Section id="current-technologies">
 					<article class="space-y-5 h-full flex flex-col justify-center">
 						<header class="space-y-2">
 							<h1 class="text-5xl font-light">{copy.technologies.heading}</h1>
