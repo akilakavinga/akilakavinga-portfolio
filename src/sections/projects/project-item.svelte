@@ -1,6 +1,7 @@
 <script lang='ts'>
 	import { scrambleEffect } from '$features/attachments';
   import * as Card from '$lib/components/ui/card'
+	import NoiseOverlay from '$sections/global/noise-overlay.svelte';
 	import AnimatedLink from '$sections/navbar/animated-link.svelte';
 	import { ArrowUpRight } from '@lucide/svelte';
 </script>
@@ -11,7 +12,8 @@
   <Card.Header class="mb-4">
     <Card.Title {@attach scrambleEffect} class="w-fit font-semibold text-sm">n8n-clone // nodebase</Card.Title>
   </Card.Header>
-  <Card.Content class="px-0">
+  <Card.Content class="relative px-0">
+    <NoiseOverlay opacity={0.75} blendMode="overlay"/>
     <!-- image demo -->
     <div class="p-0 w-full bg-muted h-[250px]">
     </div>

@@ -24,7 +24,7 @@
 
 <style>
 	.space {
-		width: 40px;
+		width: 2rem;
 	}
 	.content {
   	border-inline-width: 1px;
@@ -43,7 +43,7 @@
 		display: flex;
 		position: relative;
 		background-color: var(--color-background);
-		scroll-margin-top: 115px;
+		/*scroll-margin-top: 170px;*/
 		border-bottom-width: var(--bw);
 
 		&:not(:last-child) {

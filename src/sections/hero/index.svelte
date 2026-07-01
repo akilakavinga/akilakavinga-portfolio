@@ -7,7 +7,7 @@
 	import { dev } from '$app/environment';
 	import { onMount } from 'svelte';
 
-	const HEADING_DELAY_MS = dev ? 500 : 500;
+	const HEADING_DELAY_MS = dev ? 0 : 500;
 	let navRef: HTMLElement | undefined = $state()
 
 	onMount(async () => {
@@ -49,7 +49,7 @@
 		</p>
 		<div class="fade-in opacity-0 flex flex-col gap-2 p-1 max-w-sm w-full">
 			<Button
-				href="#contact-me"
+				href="#contact"
 				variant="outline"
 				class="w-full bg-transparent text-muted-hero border-hero"
 			>

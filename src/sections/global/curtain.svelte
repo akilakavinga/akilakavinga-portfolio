@@ -1,3 +1,11 @@
+<script module>
+  let triggered = $state(false);
+
+  export const toggleTheme = () => {
+    triggered = true
+  }
+</script>
+
 <script lang="ts">
 	import { mode, toggleMode } from 'mode-watcher';
 	import type { Attachment } from 'svelte/attachments';
@@ -6,7 +14,6 @@
 	import { Kbd } from '$lib/components/ui/kbd';
 
 	const MS = 200;
-	let triggered = $state(false);
 	let isPressing = $state(false);
 
 	const onkeyup = (e: KeyboardEvent) => {

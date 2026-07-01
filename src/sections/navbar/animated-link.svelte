@@ -4,7 +4,9 @@
 	import type { HTMLAnchorAttributes } from 'svelte/elements';
 
 	let tag: HTMLSpanElement | undefined = $state();
-	let { children, href, class: className, ...restProps }: HTMLAnchorAttributes = $props();
+	let { textShadowColor, children, href, class: className, ...restProps }: HTMLAnchorAttributes & {
+	  textShadowColor?: string
+	} = $props();
 
 	const innerText = $derived(tag ? tag.innerText : '');
 </script>
@@ -17,7 +19,7 @@
 	href={resolve(href as `/#${string}`)}
 >
 	{#each innerText.split('') as letter, i (i + letter)}
-		<span class="stagger" style:--n={i}>
+		<span class="stagger" style:--shadow-color={textShadowColor} style:--n={i}>
 			{letter}
 		</span>
 	{/each}
@@ -27,7 +29,7 @@
 	a {
 		.stagger {
 			--duration: 500ms;
-			text-shadow: 0 3ex 0 var(--color-white);
+			text-shadow: 0 3ex 0 var(--shadow-color, var(--color-foreground));
 			transition: transform var(--duration) cubic-bezier(0.23, 1, 0.32, 1)
 				calc((var(--duration) * 0.01) * var(--n));
 		}

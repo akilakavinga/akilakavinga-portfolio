@@ -9,7 +9,7 @@
 		opacity = 1,
 		...restProps
 	}: HTMLAttributes<HTMLDivElement> & {
-		blendMode: (typeof blendModes)[number];
+		blendMode?: (typeof blendModes)[number];
 		opacity?: number;
 	} = $props();
 </script>

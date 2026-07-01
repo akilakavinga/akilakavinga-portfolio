@@ -6,5 +6,20 @@
 	"technologies": {
 		"heading": "Current technologies",
 		"support": "I'm proficient in a range of modern technologies that empower me to build highly functional solutions. These are some of my main technologies."
+	},
+	"contact": {
+		"heading": "Let's Talk",
+		"support": "I am currently available for high-impact frontend engineering roles and architectural consulting. Let's build something exceptional.",
+		"freelance": {
+			"title": "Freelance // Consulting",
+			"support": "For shorter-term projects or specific consultancy needs, you can find me on these specialized platforms",
+			"links": ["upwork", "freelancer", "fiverr"],
+			"expertise": [
+				"Svelte / Sveltekit",
+				"Web Development",
+				"Frontend Development",
+				"UI Architecture"
+			]
+		}
 	}
 }
