@@ -122,6 +122,7 @@
 	--font-mono: 'Geist Mono Variable', monospace;
 	/*--color-hero: #ff3c00;*/
 	--color-hero: hsl(205 100% 40%);
+	--color-accent-hero: hsl(from var(--color-hero) calc(h + 160) s l);
 	--color-muted-hero: hsl(from var(--color-hero) h 50% 80%);
 	--color-dark-hero: hsl(from var(--color-hero) h 50% 12%);
 

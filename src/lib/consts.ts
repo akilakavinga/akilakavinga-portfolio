@@ -1,3 +1,5 @@
+import { XIcon, GitHubIcon, LinkedInIcon, InstagramIcon } from "$features/social-icons";
+
 const IMG_URL_PREFIX = 'logos/' as const;
 
 export const blendModes = [
@@ -73,3 +75,10 @@ export const otherTechnologies: Technology[] = [
 		theme: '#ffffff'
 	}
 ] as const;
+
+export const iconSocials = [
+  {icon: XIcon},
+  {icon: GitHubIcon},
+  {icon: LinkedInIcon},
+  {icon: InstagramIcon},
+]

@@ -28,7 +28,7 @@
 	<Loader />
 {/if}
 <main class="h-full">
-	<div class="w-full h-screen flex flex-col">
+	<div class="w-full h-dvh flex flex-col">
 		<Section class="max-md:hidden!">
 		</Section>
 
@@ -72,16 +72,16 @@
 		</Section>
 
 		<Section id="contact">
-			<article class="space-y-5 py-10 flex flex-col justify-center">
+			<article class="section-article">
 				<header class="space-y-2">
-					<h1 class="text-5xl font-light">{copy.contact.heading}</h1>
+					<h1>{copy.contact.heading}</h1>
 				</header>
 				<ContactSection />
 			</article>
 		</Section>
 
 		<Section class="border-b-0!">
-			<article class="py-4 max-sm:py-1 flex gap-1 items-center justify-between max-xs:flex-col max-xs:items-start">
+			<article class="py-4 max-sm:py-1 flex gap-1 items-center justify-between max-xs:flex-col max-xs:items-end">
 				<a href={resolve('/#')} class="text-4xl max-sm:text-2xl text-muted-foreground hover:text-foreground transition-colors font-sans lowercase font-semibold">
 				ak
 				</a>

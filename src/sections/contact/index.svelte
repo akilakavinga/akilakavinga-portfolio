@@ -2,19 +2,8 @@
 	import { Mail, MapPin, UserIcon, type LucideIcon } from "@lucide/svelte";
 	import FreelanceSection from "./freelance-section.svelte";
 	import ContactForm from "./contact-form.svelte";
-	import XIcon from "./icons/x.svelte";
-	import GithubIcon from "./icons/github.svelte";
-	import LinkedinIcon from "./icons/linkedin.svelte";
-	import InstagramIcon from "./icons/instagram.svelte";
-
-	type LogoSocial = {icon: LucideIcon, label: string, content: string}
-
-	const iconSocials = [
-	  {icon: XIcon},
-	  {icon: GithubIcon},
-	  {icon: LinkedinIcon},
-	  {icon: InstagramIcon},
-	]
+	import { GitHubIcon, InstagramIcon, LinkedInIcon, XIcon } from "$features/social-icons";
+	import { iconSocials } from "$lib/consts";
 
 </script>
 <div class="space-y-5">
@@ -47,7 +36,7 @@
     <FreelanceSection />
     <div class="separator hidden relative w-full">
       <div class="w-full h-0.5 bg-border"></div>
-      <span class="bg-background py-1 px-3 absolute right-1/2 translate-x-1/2 bottom-1/2 translate-y-1/2 text-dynamic-xl text-border">or</span>
+      <span class="bg-background py-1 px-3 absolute right-1/2 translate-x-1/2 bottom-1/2 translate-y-1/2 text-dynamic-xl text-muted-foreground">or</span>
     </div>
     <ContactForm />
   </div>

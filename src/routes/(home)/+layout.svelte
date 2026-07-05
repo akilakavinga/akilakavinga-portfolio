@@ -1,5 +1,9 @@
 <script lang="ts">
+	import TooltipProvider from '$lib/components/ui/tooltip/tooltip-provider.svelte';
+
 	let { children } = $props();
 </script>
 
-{@render children()}
+<TooltipProvider>
+  {@render children()}
+</TooltipProvider>

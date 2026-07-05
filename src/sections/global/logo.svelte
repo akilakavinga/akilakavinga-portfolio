@@ -10,7 +10,7 @@
   }: HTMLAttributes<HTMLAnchorElement> & {href?: string} = $props();
 </script>
 
-<a href={resolve(href as `/#${string}`)} {...restProps} class={cn(
+<a href={resolve((href ?? "##") as `/#${string}`)} {...restProps} class={cn(
   "inline tracking-tighter text-5xl font-light",
   className
 )}>

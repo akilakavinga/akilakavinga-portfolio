@@ -4,6 +4,7 @@
 	import ThemeToggle from './theme-toggle.svelte';
 	import { revealEffect } from '$features/attachments';
 	import { resolve } from '$app/paths';
+	import MobileNav from './mobile-nav.svelte';
 
 	type Link = { route: string; href: `/#${string}` };
 	const links: Link[] = [
@@ -67,7 +68,7 @@
 		<div class="flex-1">
 			<Logo href="/#" class={[!isScrolled && 'text-white']} />
 		</div>
-		<ul class="flex gap-6 items-center">
+		<ul class="max-md:hidden flex gap-6 items-center">
 			{#each links as { route, href } (route)}
 				<li>
 					<a style:--shadow-color={!isScrolled ? "white" : ""} {@attach revealEffect} class={["text-muted-foreground", !isScrolled && 'text-muted-hero']} href={resolve(href)}>
@@ -77,6 +78,7 @@
 			{/each}
 			<ThemeToggle {isScrolled}/>
 		</ul>
+		<MobileNav/>
 	</nav>
 </header>
 

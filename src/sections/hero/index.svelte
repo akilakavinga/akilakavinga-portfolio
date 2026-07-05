@@ -68,9 +68,9 @@
 	article {
 		--fade-in-duration: 1s;
 
-		--gr-from: hsl(from var(--color-hero) h s l);
-		--gr-accent: hsl(from var(--color-hero) calc(h + 160) s l);
-		--gr-to: hsl(from var(--color-dark-hero) h s l);
+		--gr-from: var(--color-hero);
+		--gr-accent: var(--color-accent-hero);
+		--gr-to: var(--color-dark-hero);
 
 		position: relative;
 		background-color: black;
