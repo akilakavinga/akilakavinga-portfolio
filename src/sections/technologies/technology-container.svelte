@@ -36,5 +36,9 @@
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
 		gap: 1rem;
+
+		@media (width < 420px) {
+      gap: 0.7rem;
+		}
 	}
 </style>

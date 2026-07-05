@@ -21,10 +21,10 @@
 	class={cn('relative dark:bg-sidebar bg-accent group py-2.5 px-3 gap-5 grid grid-cols-[auto_1fr] items-center', className)}
 >
 	{const betterAuthCss = tech.name === 'Better-auth' ? 'dark:invert' : ''}
-	<img src={tech.iconUrl} alt={tech.name} width={40} class={['object-contain', betterAuthCss]} />
+	<img src={tech.iconUrl} alt={tech.name} class={['object-contain shrink-0', betterAuthCss]} />
 	<div>
-		<h3 class="whitespace-nowrap tracking-tight font-sans font-semibold">{tech.name}</h3>
-		<p class="whitespace-nowrap text-sm text-muted-foreground font-light">{tech.description}</p>
+		<h3 class="text-dynamic-xl whitespace-nowrap tracking-tight font-sans font-semibold">{tech.name}</h3>
+		<p class="text-dynamic-xs whitespace-nowrap text-muted-foreground font-light">{tech.description}</p>
 	</div>
 	{@render children?.()}
 	<NoiseOverlay opacity={0.75} blendMode="overlay"/>
@@ -33,7 +33,22 @@
 <style>
 	li {
 		transition: background-color 200ms ease-in-out;
-		& h3, p {
+
+		& > img {
+		  --min: calc(var(--spacing) * 4.5);
+		  --max: calc(var(--spacing) * 10);
+      width: clamp(var(--min), 6vw, var(--max));
+		}
+
+		& > div > h3 {
+  		/*font-size: clamp(0.75rem, 2vw, 1rem);*/
+		}
+
+		& > div > p {
+  		/*font-size: clamp(0.2rem, 2.2vw, 0.875rem);*/
+		}
+
+		& > div > h3, p {
   		transition: color 200ms ease-in-out;
 		}
 	}

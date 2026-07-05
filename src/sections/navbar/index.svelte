@@ -1,8 +1,9 @@
 <script lang="ts">
 	import { Logo } from '$sections/global';
-	import AnimatedLink from './animated-link.svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 	import ThemeToggle from './theme-toggle.svelte';
+	import { revealEffect } from '$features/attachments';
+	import { resolve } from '$app/paths';
 
 	type Link = { route: string; href: `/#${string}` };
 	const links: Link[] = [
@@ -69,9 +70,9 @@
 		<ul class="flex gap-6 items-center">
 			{#each links as { route, href } (route)}
 				<li>
-					<AnimatedLink textShadowColor={!isScrolled ? "white" : ""} class={[!isScrolled && 'text-muted-hero hover:text-white']} {href}>
-						<span>{route}</span>
-					</AnimatedLink>
+					<a style:--shadow-color={!isScrolled ? "white" : ""} {@attach revealEffect} class={["text-muted-foreground", !isScrolled && 'text-muted-hero']} href={resolve(href)}>
+						{route}
+					</a>
 				</li>
 			{/each}
 			<ThemeToggle {isScrolled}/>

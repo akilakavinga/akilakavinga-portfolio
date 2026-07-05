@@ -124,6 +124,15 @@
 	--color-hero: hsl(205 100% 40%);
 	--color-muted-hero: hsl(from var(--color-hero) h 50% 80%);
 	--color-dark-hero: hsl(from var(--color-hero) h 50% 12%);
+
+	--breakpoint-md: 960px;
+
+	--text-dynamic-xxs: clamp(0.2rem, 1.8vw, 0.67rem);
+	--text-dynamic-xs: clamp(0.2rem, 2.5vw, 0.875rem);
+	--text-dynamic-sm: clamp(0.2rem, 2.8vw, 1rem);
+	--text-dynamic-md: clamp(0.2rem, 3.2vw, 1.125rem);
+	--text-dynamic-lg: clamp(0.5rem, 3vw, var(--text-sm));
+	--text-dynamic-xl: clamp(0.7rem, 3.75vw, 1rem);
 }
 
 @layer base {

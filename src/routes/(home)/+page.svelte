@@ -5,10 +5,11 @@
 	import { Hero } from '$sections/hero';
 	import copy from '$lib/data.json';
 	import { onMount, tick } from 'svelte';
-	import { Loader } from '$sections/loader';
 	import { Projects } from '$sections/projects';
 	import { ContactSection } from '$sections/contact';
 	import { LucideCopyright } from '@lucide/svelte';
+	import { resolve } from '$app/paths';
+	import { Loader } from '$sections/loader';
 
 	let isMounted = $state(false);
 	onMount(async () => {
@@ -24,11 +25,12 @@
 
 <Curtain />
 {#if !isMounted}
-	<!-- <Loader /> -->
+	<Loader />
 {/if}
-<main class=" h-full">
+<main class="h-full">
 	<div class="w-full h-screen flex flex-col">
-		<Section></Section>
+		<Section class="max-md:hidden!">
+		</Section>
 
 		<Section class="flex-1 border-amber-400 px-0">
 			{#snippet child()}
@@ -38,16 +40,17 @@
 			{/snippet}
 		</Section>
 
-		<Section class="border-b"></Section>
+		<Section class="border-b max-md:hidden!">
+		</Section>
 	</div>
 
 	{#if isMounted}
 		<!-- anchor -->
 		<Section id="current-technologies">
-			<article class="space-y-5 py-10 h-full flex flex-col justify-center">
+			<article class="section-article">
 				<header class="space-y-2">
-					<h1 class="text-5xl font-light">{copy.technologies.heading}</h1>
-					<p class="text-muted-foreground max-w-3xl">
+					<h1>{copy.technologies.heading}</h1>
+					<p class="text-dynamic-md text-muted-foreground max-w-3xl">
 						{copy.technologies.support}
 					</p>
 				</header>
@@ -56,10 +59,10 @@
 		</Section>
 
 		<Section id="projects">
-			<article class="space-y-5 py-10 flex flex-col justify-center">
+			<article class="section-article">
 				<header class="space-y-2">
-					<h1 class="text-5xl font-light">Projects</h1>
-					<p class="text-muted-foreground max-w-3xl">
+					<h1>Projects</h1>
+					<p class="text-dynamic-md text-muted-foreground max-w-3xl">
 						Lorem ipsum, dolor sit amet consectetur adipisicing elit. Fuga laboriosam facilis fugit
 						cum voluptatem cumque illum, fugiat, sunt numquam soluta ad iure incidunt laborum
 					</p>
@@ -77,16 +80,39 @@
 			</article>
 		</Section>
 
-		<Section>
-			<article class="py-4 flex items-center justify-between">
-				<h1 class="text-4xl font-sans lowercase font-semibold">
+		<Section class="border-b-0!">
+			<article class="py-4 max-sm:py-1 flex gap-1 items-center justify-between max-xs:flex-col max-xs:items-start">
+				<a href={resolve('/#')} class="text-4xl max-sm:text-2xl text-muted-foreground hover:text-foreground transition-colors font-sans lowercase font-semibold">
 				ak
-				</h1>
-				<p class="text-sm flex text-muted-foreground font-mono font-light items-center gap-3">
-					<LucideCopyright class="size-4 inline-block" />
+				</a>
+				<p class="text-dynamic-xs flex text-muted-foreground font-mono font-light items-center gap-3">
+					<LucideCopyright class="size-[1.25em] inline-block" />
 					2026 Akila Kavinga, All rights reserved
 				</p>
 			</article>
 		</Section>
 	{/if}
 </main>
+
+<style>
+  .section-article {
+    padding: calc(var(--spacing) * 10) 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3rem;
+
+    @media (width < 960px) {
+      padding: calc(var(--spacing) * 4) 0;
+      gap: 1rem;
+    }
+
+    h1 {
+      --size: clamp(1.5rem, 8vw, 3rem);
+      font-size: var(--size);
+      line-height: var(--size);
+      white-space: nowrap;
+    }
+  }
+</style>

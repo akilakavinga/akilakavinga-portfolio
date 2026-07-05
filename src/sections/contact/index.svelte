@@ -2,44 +2,70 @@
 	import { Mail, MapPin, UserIcon, type LucideIcon } from "@lucide/svelte";
 	import FreelanceSection from "./freelance-section.svelte";
 	import ContactForm from "./contact-form.svelte";
-	import { Button } from "$lib/components/ui/button";
+	import XIcon from "./icons/x.svelte";
+	import GithubIcon from "./icons/github.svelte";
+	import LinkedinIcon from "./icons/linkedin.svelte";
+	import InstagramIcon from "./icons/instagram.svelte";
 
 	type LogoSocial = {icon: LucideIcon, label: string, content: string}
 
-	const logoSocials: LogoSocial[] = [
-	  {icon: Mail ,label: "Email Address", content: "akilamain@gmail.com"},
-	  {icon: MapPin ,label: "Location", content: "Remote / Sri Lanka"},
+	const iconSocials = [
+	  {icon: XIcon},
+	  {icon: GithubIcon},
+	  {icon: LinkedinIcon},
+	  {icon: InstagramIcon},
 	]
 
 </script>
-<div class="grid grid-cols-2 gap-y-10 gap-x-10">
-  <ul class="col-span-2 flex gap-10 items-center">
-    {#each logoSocials as {icon: Icon, label, content}, i (label)}
-    <li class="grid grid-cols-[auto_1fr] w-fit gap-x-4 items-center">
-      <div class="relative row-span-2 grid place-items-center ring-1 ring-hero  h-full aspect-square">
-        <Icon class="size-5 text-hero "/>
-      </div>
-      <span class="text-[0.6rem] font-mono uppercase text-hero dark:text-muted-hero">{label}</span>
-      <span
-        class:uppercase={i === 1}
-        class="font-mono font-semibold text-sm tracking">{content}</span>
-    </li>
-    {/each}
-  </ul>
-  <FreelanceSection />
-  <ContactForm />
-  <div class="w-full space-y-6 col-span-2">
-    <div class="relative w-full bg-border h-0.5 col-span-2">
-      <span class="absolute right-1/2 bottom-1/2 translate-x-1/2 translate-y-1/2 bg-background text-muted-foreground font-mono font-light text-sm px-2">or you can find me here</span>
-    </div>
-    <ul class="flex items-center justify-center gap-6">
-    {#each Array.from({length: 4}) as _, i (i)}
-        <li>
-          <Button variant="outline" class="w-[50px] aspect-square h-full bg-background! border-foreground hover:border-muted-foreground hover:text-muted-foreground dark:border-hero! dark:text-hero  dark:hover:border-muted-hero! dark:hover:text-muted-hero">
-            <UserIcon class="size-5"/>
-          </Button>
+<div class="space-y-5">
+  <div class="flex items-center gap-3 max-sm:flex-col max-sm:items-start">
+    <ul class="flex items-center gap-3">
+      <li class="flex gap-2 items-center group">
+        <Mail class="size-[1.125em] stroke-[0.1rem] text-muted-foreground group-hover:text-foreground" />
+        <span
+          class="font-mono tracking-tight text-muted-foreground lowercase text-dynamic-lg group-hover:text-foreground">akilakavinga@test.com</span>
+      </li>
+      <li class="flex gap-2 items-center group">
+        <MapPin class="size-[1.125em] stroke-[0.1rem] text-muted-foreground group-hover:text-foreground" />
+        <span
+          class="font-mono tracking-tight text-muted-foreground lowercase text-dynamic-lg group-hover:text-foreground">remote | sri lanka</span>
+      </li>
+    </ul>
+    <span class="max-sm:hidden mx-3 font-mono text-muted-foreground">//</span>
+    <ul class="flex items-center justify-end gap-3">
+    {#each iconSocials as data, i (i)}
+      {const Icon = data.icon}
+        <li class="">
+          <a href="##" class="text-dynamic-lg">
+            <Icon class="size-[1.25em] fill-muted-foreground hover:fill-hero transition-colors duration-75"/>
+          </a>
         </li>
     {/each}
     </ul>
   </div>
+  <div class="grid-section">
+    <FreelanceSection />
+    <div class="separator hidden relative w-full">
+      <div class="w-full h-0.5 bg-border"></div>
+      <span class="bg-background py-1 px-3 absolute right-1/2 translate-x-1/2 bottom-1/2 translate-y-1/2 text-dynamic-xl text-border">or</span>
+    </div>
+    <ContactForm />
+  </div>
 </div>
+
+<style>
+  .grid-section {
+    display: grid;
+    grid-template-columns: 450px 1fr;
+    gap: calc(var(--spacing) * 10);
+
+    @media (width < 1100px) {
+      grid-template-columns: 1fr;
+      gap: calc(var(--spacing) * 6);
+
+      & > .separator {
+        display: block;
+      }
+    }
+  }
+</style>

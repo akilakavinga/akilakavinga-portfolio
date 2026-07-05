@@ -10,10 +10,10 @@
 <style>
   ul {
     display: grid;
-    gap: 2rem;
+    gap: 1rem;
     grid-template-columns: repeat(
       auto-fit,
-      minmax(min(500px, 100%), 1fr)
+      minmax(min(300px, 100%), 1fr)
     );
   }
 </style>

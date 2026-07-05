@@ -25,6 +25,6 @@
 		inset: 0;
 		background: url('/grain.svg');
 		mix-blend-mode: var(--blend-mode);
-		background-size: 600px 600px;
+		background-size: 800px 800px;
 	}
 </style>

@@ -1,6 +1,6 @@
 {
 	"hero": {
-		"heading": "Web experiences, Built with precision",
+		"heading": ["Web experiences,", "Built with precision"],
 		"support": "Building websites that are fast, intuitive, and reliable, with a sharp eye for detail from structure to pixel-perfect execution."
 	},
 	"technologies": {

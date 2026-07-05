@@ -25,6 +25,10 @@
 <style>
 	.space {
 		width: 2rem;
+
+		@media (width < 960px) {
+  		display: none;
+		}
 	}
 	.content {
   	border-inline-width: 1px;
@@ -34,6 +38,11 @@
 		padding: 1rem 2rem;
 		max-width: 1440px;
 		margin-inline: auto;
+
+		@media (width < 960px) {
+      padding-inline: 1rem;
+      border-inline-width: 0px;
+		}
 	}
 	section {
 		--bw: 2px;
@@ -46,7 +55,8 @@
 		/*scroll-margin-top: 170px;*/
 		border-bottom-width: var(--bw);
 
-		&:not(:last-child) {
+		@media (width < 960px) {
+      border-inline-width: 0px;
 		}
 	}
 </style>
