@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { Logo } from '$sections/global';
 	import type { HTMLAttributes } from 'svelte/elements';
 	import ThemeToggle from './theme-toggle.svelte';
 	import { revealEffect } from '$features/attachments';
@@ -63,11 +62,12 @@
 <svelte:window bind:scrollY onscroll={handleScroll} onclick={handleAnchorClick} />
 
 <!-- Wrapped the fixed container to animate its transform -->
-<header class="fixed mt-8 grid place-items-center px-10 w-full top-0" class:hidden-nav={isHidden}>
+<header class="fixed mt-8 grid place-items-center px-10 max-md:px-4 w-full top-0" class:hidden-nav={isHidden}>
 	<nav bind:this={ref} class={className} class:scrolled={isScrolled} {...restProps}>
 		<div class="flex-1">
-			<Logo href="/#" class={[!isScrolled && 'text-white']} />
+			<a href={resolve("/#")} class={["text-[clamp(1.5rem,7vw,2.75rem)] tracking-tight font-semibold", !isScrolled && "text-white"]}>ak</a>
 		</div>
+		<MobileNav class="md:hidden" {isScrolled} />
 		<ul class="max-md:hidden flex gap-6 items-center">
 			{#each links as { route, href } (route)}
 				<li>
@@ -78,7 +78,6 @@
 			{/each}
 			<ThemeToggle {isScrolled}/>
 		</ul>
-		<MobileNav/>
 	</nav>
 </header>
 
@@ -99,7 +98,12 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		padding: 0.75rem 3rem;
+		padding: 0.5rem 3rem;
+
+
+		@media (width < 960px) {
+      padding: 1% 5%;
+		}
 
 		transition:
 			background-color 100ms ease-in,
@@ -108,7 +112,7 @@
 
 	nav:global(.scrolled) {
 		background-color: var(--color-background);
-		width: min(97%, 1396.8px);
+		width: min(96%, 1396.8px);
 		border: 1px solid var(--color-border);
 	}
 </style>

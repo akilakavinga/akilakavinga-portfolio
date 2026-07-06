@@ -6,7 +6,7 @@
 	import { hopEffect } from '$features/attachments';
 	import { dev } from '$app/environment';
 	import { onMount } from 'svelte';
-	import { MessageCircle, MessageCircleMore, Phone } from '@lucide/svelte';
+	import { MessageCircleMore } from '@lucide/svelte';
 
 	const HEADING_DELAY_MS = dev ? 0 : 500;
 	let navRef: HTMLElement | undefined = $state()
