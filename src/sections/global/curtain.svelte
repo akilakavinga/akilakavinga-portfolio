@@ -38,7 +38,7 @@
 
 	const curtainAttach: Attachment<HTMLDivElement> = (e) => {
 		async function changeTheme() {
-			const curtainBG = untrack(() => (mode.current === 'dark' ? 'white' : 'black'));
+			const curtainBG = untrack(() => (mode.current === 'dark' ? 'black' : 'black'));
 
 			e.style.backgroundColor = curtainBG;
 			e.style.opacity = '1';

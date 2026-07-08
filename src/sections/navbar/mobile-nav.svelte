@@ -7,6 +7,7 @@
 	import Separator from '$lib/components/ui/separator/separator.svelte';
 	import { iconSocials } from '$lib/consts';
 	import type { HTMLAttributes } from 'svelte/elements';
+	import ThemeToggle from './theme-toggle.svelte';
 
 	let open = $state(false);
 
@@ -33,7 +34,8 @@
 		>
 			<Sheet.Header class="flex-row items-center justify-end p-0">
 				<!-- <h1 class="text-3xl font-semibold">ak</h1> -->
-				<div>
+				<div class="flex items-center gap-2">
+				  <ThemeToggle isScrolled={true}/>
 					<Sheet.Close>
 						{#snippet child({ props })}
 							<Button {...props} class="w-[5em] h-[5em] rounded-[50%]">
@@ -62,7 +64,8 @@
     		</pre>
 				<div class="flex gap-4 items-center">
 					<a
-						href="##"
+						href="contact"
+						onclick={() => open = false}
 						class="text-[clamp(0.7rem,4vw,0.875rem)] uppercase text-accent-hero underline underline-offset-3 tracking-tight font-mono"
 					>
 						email me

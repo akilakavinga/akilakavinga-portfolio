@@ -1,21 +1,54 @@
 {
 	"hero": {
-		"heading": ["Web experiences,", "Built with precision"],
-		"support": "Building websites that are fast, intuitive, and reliable, with a sharp eye for detail from structure to pixel-perfect execution."
+		"heading": ["Web experiences,", "Built with precision."],
+		"support": "Building fast, intuitive, and reliable websites, engineered with precision from architecture to every pixel."
 	},
 	"technologies": {
 		"heading": "Current technologies",
-		"support": "I'm proficient in a range of modern technologies that empower me to build highly functional solutions. These are some of my main technologies."
+		"support": "The tools I reach for every day. They've helped me build everything from small websites to larger applications."
+	},
+	"projects": {
+		"heading": "Projects",
+		"support": "A selection of projects showcasing frontend engineering, application architecture, and performance-focused development.",
+		"items": [
+			{
+				"title": "n8n-clone // nodebase",
+				"description": "A high-performance n8n clone optimized for local execution and enterprise-scale workflows.",
+				"live_url": null,
+				"github_url": "https://github.com/akilakavinga",
+				"tags": ["Svelte", "Inngest", "AI/SDK"]
+			},
+			{
+				"title": "lovable-clone // vibe",
+				"description": "A high-performance Lovable-inspired application focused on rapid AI-assisted development workflows.",
+				"live_url": null,
+				"github_url": "https://github.com/akilakavinga",
+				"tags": ["Svelte", "Inngest", "AI/SDK"]
+			}
+		]
 	},
 	"contact": {
 		"heading": "Let's Talk",
-		"support": "I am currently available for high-impact frontend engineering roles and architectural consulting. Let's build something exceptional.",
+		"support": "Currently available for frontend engineering opportunities, consulting, and select freelance projects.",
 		"freelance": {
 			"title": "Freelance // Consulting",
-			"support": "For shorter-term projects or specific consultancy needs, you can find me on these specialized platforms",
-			"links": ["upwork", "freelancer", "fiverr"],
+			"support": "For freelance work or focused technical consulting, you can also find me on these platforms.",
+			"links": [
+				{
+					"label": "fiverr",
+					"url": "https://fiverr.com"
+				},
+				{
+					"label": "upwork",
+					"url": null
+				},
+				{
+					"label": "freelancer",
+					"url": null
+				}
+			],
 			"expertise": [
-				"Svelte / Sveltekit",
+				"Svelte / SvelteKit",
 				"Web Development",
 				"Frontend Development",
 				"UI Architecture"

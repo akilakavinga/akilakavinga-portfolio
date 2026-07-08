@@ -41,7 +41,7 @@
   		<span>{HeroData.heading[1]}</span>
 		</h1>
 		<div class="fade-in opacity-0 flex flex-col items-start gap-2 w-full support-container">
-  		<p class="fade-in opacity-0 text-muted-hero text-justify text-pretty support">
+  		<p class="fade-in opacity-0 text-muted-hero text-left text-pretty support">
   			{HeroData.support}
   		</p>
 			<Button
@@ -50,8 +50,8 @@
 				class="w-full bg-transparent text-muted-hero border-hero"
 			>
 			<span class="py-0! my-0! cta-text gap-2 flex items-center">
+			<MessageCircleMore class="size-[0.9rem] inline-block"/>
   			Let's talk
-     <MessageCircleMore class="size-[0.8rem] inline-block"/>
 			</span>
 			</Button>
 		</div>
@@ -96,7 +96,7 @@
 		}
 
 		.support-container {
-      max-width: clamp(15rem ,37vw, var(--container-sm));
+      max-width: clamp(15rem ,43vw, var(--container-sm));
 		}
 
 		.support {

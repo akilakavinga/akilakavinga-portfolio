@@ -77,8 +77,8 @@ export const otherTechnologies: Technology[] = [
 ] as const;
 
 export const iconSocials = [
-  {icon: XIcon},
-  {icon: GitHubIcon},
-  {icon: LinkedInIcon},
-  {icon: InstagramIcon},
+  {icon: XIcon, tooltip: "Twitter"},
+  {icon: GitHubIcon, tooltip: "GitHub"},
+  {icon: LinkedInIcon, tooltip: "LinkedIn"},
+  {icon: InstagramIcon, tooltip: "Instagram"},
 ]

@@ -4,6 +4,6 @@
 	let { children } = $props();
 </script>
 
-<TooltipProvider>
+<TooltipProvider delayDuration={200}>
   {@render children()}
 </TooltipProvider>

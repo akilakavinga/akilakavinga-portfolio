@@ -1,10 +1,12 @@
 <script>
 	import ProjectItem from "./project-item.svelte";
+	import { projects } from "$lib/data.json"
 
 </script>
 <ul>
-  <ProjectItem />
-  <ProjectItem />
+  {#each projects.items as item (item.title)}
+    <ProjectItem {item} />
+  {/each}
 </ul>
 
 <style>

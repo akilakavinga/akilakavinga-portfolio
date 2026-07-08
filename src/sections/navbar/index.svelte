@@ -76,7 +76,9 @@
 					</a>
 				</li>
 			{/each}
+			<li>
 			<ThemeToggle {isScrolled}/>
+			</li>
 		</ul>
 	</nav>
 </header>

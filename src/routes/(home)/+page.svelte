@@ -25,7 +25,7 @@
 
 <Curtain />
 {#if !isMounted}
-	<Loader />
+	<!-- <Loader /> -->
 {/if}
 <main class="h-full">
 	<div class="w-full h-dvh flex flex-col">
@@ -61,10 +61,9 @@
 		<Section id="projects">
 			<article class="section-article">
 				<header class="space-y-2">
-					<h1>Projects</h1>
+					<h1>{copy.projects.heading}</h1>
 					<p class="text-dynamic-md text-muted-foreground max-w-3xl">
-						Lorem ipsum, dolor sit amet consectetur adipisicing elit. Fuga laboriosam facilis fugit
-						cum voluptatem cumque illum, fugiat, sunt numquam soluta ad iure incidunt laborum
+					{copy.projects.support}
 					</p>
 				</header>
 				<Projects />
@@ -101,7 +100,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 3rem;
+    gap: 1.5rem;
 
     @media (width < 960px) {
       padding: calc(var(--spacing) * 4) 0;
