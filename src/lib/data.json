@@ -12,15 +12,15 @@
 		"support": "A selection of projects showcasing frontend engineering, application architecture, and performance-focused development.",
 		"items": [
 			{
-				"title": "n8n-clone // nodebase",
-				"description": "A high-performance n8n clone optimized for local execution and enterprise-scale workflows.",
-				"live_url": null,
-				"github_url": "https://github.com/akilakavinga",
-				"tags": ["Svelte", "Inngest", "AI/SDK"]
-			},
-			{
 				"title": "lovable-clone // vibe",
 				"description": "A high-performance Lovable-inspired application focused on rapid AI-assisted development workflows.",
+				"live_url": null,
+				"github_url": "https://github.com/akilakavinga/website-builder",
+				"tags": ["Svelte", "Background Jobs", "AI", "Sandboxes", "In-Memory Cache"]
+			},
+			{
+				"title": "n8n-clone // nodebase",
+				"description": "A high-performance n8n clone optimized for local execution and enterprise-scale workflows.",
 				"live_url": null,
 				"github_url": "https://github.com/akilakavinga",
 				"tags": ["Svelte", "Inngest", "AI/SDK"]
