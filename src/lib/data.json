@@ -39,7 +39,7 @@
 			},
 			{
 				"name": "Cloudflare",
-				"description": "Edge Computing Network",
+				"description": "Deployment & Hosting",
 				"iconUrl": "logos/cloudflare.png",
 				"theme": "#ed7e1e"
 			},
@@ -57,10 +57,17 @@
 		"items": [
 			{
 				"title": "lovable-clone // vibe",
-				"description": "A high-performance Lovable-inspired application focused on rapid AI-assisted development workflows.",
+				"description": "An AI website builder similar to Lovable. You chat with it about what you want to build, and it writes the code and shows you a live preview, all running in a sandboxed environment.",
 				"live_url": null,
 				"github_url": "https://github.com/akilakavinga/website-builder",
-				"tags": ["Svelte", "Background Jobs", "AI", "Sandboxes", "In-Memory Cache"],
+				"tags": [
+					"Svelte",
+					"SvelteKit",
+					"Sandboxes",
+					"Authentication",
+					"Background Jobs",
+					"Rate-limiting"
+				],
 				"imageUrl": {
 					"dark": "vibe_landing_dark.webp",
 					"light": "vibe_landing_light.webp"
@@ -68,10 +75,17 @@
 			},
 			{
 				"title": "n8n-clone // nodebase",
-				"description": "A high-performance n8n clone optimized for local execution and enterprise-scale workflows.",
+				"description": "A workflow automation tool inspired by n8n. You build workflows on a drag and drop canvas, connect them to AI models and webhooks, and track every run in the execution history.",
 				"live_url": null,
 				"github_url": "https://github.com/akilakavinga/n8n-clone",
-				"tags": ["Svelte", "Inngest", "AI/SDK"],
+				"tags": [
+					"Svelte",
+					"SvelteKit",
+					"Workflow Canvas",
+					"Authentication",
+					"Background Jobs",
+					"Payments"
+				],
 				"imageUrl": {
 					"dark": "nodebase_landing_dark.webp",
 					"light": "nodebase_landing_light.webp"
