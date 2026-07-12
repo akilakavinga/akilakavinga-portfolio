@@ -25,10 +25,10 @@
 
 <Curtain />
 {#if !isMounted}
-	<!-- <Loader /> -->
+	<Loader />
 {/if}
 <main class="h-full">
-	<div class="w-full h-dvh flex flex-col">
+	<div class="w-full h-svh flex flex-col">
 		<Section class="max-md:hidden!">
 		</Section>
 

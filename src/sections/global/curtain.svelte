@@ -73,7 +73,7 @@
 	:global(.curtain) {
 		position: fixed;
 		inset: 0;
-		z-index: 2000;
+		z-index: 5000;
 		opacity: 0;
 		pointer-events: none;
 		user-select: none;

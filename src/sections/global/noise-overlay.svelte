@@ -19,7 +19,7 @@
 <style>
 	.noise {
 		user-select: none;
-		z-index: 1000;
+		/*z-index: 1000;*/
 		pointer-events: none;
 		position: absolute;
 		inset: 0;

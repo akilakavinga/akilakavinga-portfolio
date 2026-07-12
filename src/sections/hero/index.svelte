@@ -3,7 +3,7 @@
 	import { Navbar } from '$sections/navbar';
 	import { hero as HeroData } from '$lib/data.json';
 	import Button from '$lib/components/ui/button/button.svelte';
-	import { hopEffect } from '$features/attachments';
+	import { hopEffect, scrambleEffect } from '$features/attachments';
 	import { dev } from '$app/environment';
 	import { onMount } from 'svelte';
 	import { MessageCircleMore } from '@lucide/svelte';
@@ -19,7 +19,7 @@
 </script>
 
 {#snippet matrixText(text: string)}
-  <span class="text-muted-hero uppercase font-mono font-semibold eyebrow">
+  <span {@attach scrambleEffect} class="text-muted-hero uppercase font-mono font-semibold eyebrow">
 		{text}
 	</span>
 {/snippet}

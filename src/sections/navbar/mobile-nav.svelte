@@ -30,7 +30,7 @@
 		<Sheet.Content
 			showCloseButton={false}
 			side="bottom"
-			class="h-[calc(100dvh,1rem)] bg-background/90 -top-1 px-6 py-6"
+			class="h-[calc(100dvh,1rem)] z-[2000] bg-background/90 -top-1 px-6 py-6"
 		>
 			<Sheet.Header class="flex-row items-center justify-end p-0">
 				<!-- <h1 class="text-3xl font-semibold">ak</h1> -->
@@ -75,7 +75,7 @@
 						{#each iconSocials as data, i (i)}
 							{const Icon = data.icon}
 							<li class="">
-								<a href="##" class="text-dynamic-lg">
+								<a href={data.url} target="_blank" class="text-dynamic-lg">
 									<Icon
 										class="size-[1.25em] fill-muted-foreground hover:fill-hero transition-colors duration-75"
 									/>

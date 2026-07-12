@@ -1,6 +1,5 @@
 import { XIcon, GitHubIcon, LinkedInIcon, InstagramIcon } from "$features/social-icons";
-
-const IMG_URL_PREFIX = 'logos/' as const;
+import { contact } from "$lib/data.json"
 
 export const blendModes = [
 	'normal',
@@ -30,55 +29,9 @@ export type Technology = {
 	theme: `#${string}`;
 };
 
-export const svelte: Technology = {
-	name: 'Svelte + SvelteKit',
-	description: 'Javascript + SSR Framework',
-	iconUrl: IMG_URL_PREFIX + 'svelte.png',
-	theme: '#ff3c00'
-};
-
-export const otherTechnologies: Technology[] = [
-	{
-		name: 'Typescript',
-		description: 'Javascript but better',
-		iconUrl: IMG_URL_PREFIX + 'typescript.png',
-		theme: '#2d79c7'
-	},
-	{
-		name: 'Git',
-		description: 'Version Control',
-		iconUrl: IMG_URL_PREFIX + 'git.png',
-		theme: '#f05030'
-	},
-	{
-		name: 'Drizzle',
-		description: 'ORM',
-		iconUrl: IMG_URL_PREFIX + 'drizzle.png',
-		theme: '#b6df47'
-	},
-	{
-		name: 'Neon',
-		description: 'PostgreSQL Database',
-		iconUrl: IMG_URL_PREFIX + 'neon.png',
-		theme: '#63f555'
-	},
-	{
-		name: 'Turso',
-		description: 'SQLite Database',
-		iconUrl: IMG_URL_PREFIX + 'turso.png',
-		theme: '#4ff2ce'
-	},
-	{
-		name: 'Better-auth',
-		description: 'Auth Provider',
-		iconUrl: IMG_URL_PREFIX + 'better-auth-light.png',
-		theme: '#ffffff'
-	}
-] as const;
-
 export const iconSocials = [
-  {icon: XIcon, tooltip: "Twitter"},
-  {icon: GitHubIcon, tooltip: "GitHub"},
-  {icon: LinkedInIcon, tooltip: "LinkedIn"},
-  {icon: InstagramIcon, tooltip: "Instagram"},
+  {icon: XIcon, tooltip: "Twitter", url: contact.socialLinks.twitter},
+  {icon: GitHubIcon, tooltip: "GitHub", url: contact.socialLinks.github},
+  {icon: LinkedInIcon, tooltip: "LinkedIn", url: contact.socialLinks.linkedin},
+  {icon: InstagramIcon, tooltip: "Instagram", url: contact.socialLinks.instagram},
 ]

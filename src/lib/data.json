@@ -5,7 +5,51 @@
 	},
 	"technologies": {
 		"heading": "Current technologies",
-		"support": "The tools I reach for every day. They've helped me build everything from small websites to larger applications."
+		"support": "The tools I reach for every day. They've helped me build everything from small websites to larger applications.",
+		"items": [
+			{
+				"name": "Svelte + SvelteKit",
+				"description": "Javascript + SSR Framework",
+				"iconUrl": "logos/svelte.png",
+				"theme": "#ff3c00"
+			},
+			{
+				"name": "Typescript",
+				"description": "Javascript but better",
+				"iconUrl": "logos/typescript.png",
+				"theme": "#2d79c7"
+			},
+			{
+				"name": "Git",
+				"description": "Version Control",
+				"iconUrl": "logos/git.png",
+				"theme": "#f05030"
+			},
+			{
+				"name": "Drizzle",
+				"description": "ORM",
+				"iconUrl": "logos/drizzle.png",
+				"theme": "#b6df47"
+			},
+			{
+				"name": "Neon",
+				"description": "PostgreSQL Database",
+				"iconUrl": "logos/neon.png",
+				"theme": "#63f555"
+			},
+			{
+				"name": "Cloudflare",
+				"description": "Edge Computing Network",
+				"iconUrl": "logos/cloudflare.png",
+				"theme": "#ed7e1e"
+			},
+			{
+				"name": "Better-auth",
+				"description": "Auth Provider",
+				"iconUrl": "logos/better-auth-light.png",
+				"theme": "#ffffff"
+			}
+		]
 	},
 	"projects": {
 		"heading": "Projects",
@@ -16,20 +60,34 @@
 				"description": "A high-performance Lovable-inspired application focused on rapid AI-assisted development workflows.",
 				"live_url": null,
 				"github_url": "https://github.com/akilakavinga/website-builder",
-				"tags": ["Svelte", "Background Jobs", "AI", "Sandboxes", "In-Memory Cache"]
+				"tags": ["Svelte", "Background Jobs", "AI", "Sandboxes", "In-Memory Cache"],
+				"imageUrl": {
+					"dark": "vibe_landing_dark.webp",
+					"light": "vibe_landing_light.webp"
+				}
 			},
 			{
 				"title": "n8n-clone // nodebase",
 				"description": "A high-performance n8n clone optimized for local execution and enterprise-scale workflows.",
 				"live_url": null,
-				"github_url": "https://github.com/akilakavinga",
-				"tags": ["Svelte", "Inngest", "AI/SDK"]
+				"github_url": "https://github.com/akilakavinga/n8n-clone",
+				"tags": ["Svelte", "Inngest", "AI/SDK"],
+				"imageUrl": {
+					"dark": "nodebase_landing_dark.webp",
+					"light": "nodebase_landing_light.webp"
+				}
 			}
 		]
 	},
 	"contact": {
 		"heading": "Let's Talk",
 		"support": "Currently available for frontend engineering opportunities, consulting, and select freelance projects.",
+		"socialLinks": {
+			"github": "https://github.com/akilakavinga",
+			"linkedin": "https://linkedin.com",
+			"instagram": "https://instagram.com",
+			"twitter": "https://x.com"
+		},
 		"freelance": {
 			"title": "Freelance // Consulting",
 			"support": "For freelance work or focused technical consulting, you can also find me on these platforms.",

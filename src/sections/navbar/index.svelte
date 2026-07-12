@@ -65,7 +65,7 @@
 <header class="fixed mt-8 grid place-items-center px-10 max-md:px-4 w-full top-0" class:hidden-nav={isHidden}>
 	<nav bind:this={ref} class={className} class:scrolled={isScrolled} {...restProps}>
 		<div class="flex-1">
-			<a href={resolve("/#")} class={["text-[clamp(1.5rem,7vw,2.75rem)] tracking-tight font-semibold", !isScrolled && "text-white"]}>ak</a>
+			<a href={resolve("/#")} class={["text-[clamp(2.4rem,7vw,2.75rem)] tracking-tight font-semibold transition-colors", !isScrolled && "text-muted-hero hover:text-white"]}>ak</a>
 		</div>
 		<MobileNav class="md:hidden" {isScrolled} />
 		<ul class="max-md:hidden flex gap-6 items-center">
@@ -85,7 +85,7 @@
 
 <style>
 	header {
-		z-index: 1002;
+		z-index: 3000;
 		transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
 		will-change: transform;
 	}
@@ -108,13 +108,11 @@
 		}
 
 		transition:
-			background-color 100ms ease-in,
-			width 250ms ease-in-out 250ms;
+			background-color 100ms ease-in
 	}
 
 	nav:global(.scrolled) {
 		background-color: var(--color-background);
-		width: min(96%, 1396.8px);
 		border: 1px solid var(--color-border);
 	}
 </style>

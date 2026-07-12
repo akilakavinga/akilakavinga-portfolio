@@ -4,6 +4,10 @@
 	let { children } = $props();
 </script>
 
+<svelte:head>
+  <title>Akila Kaving | Frontend Dev</title>
+</svelte:head>
+
 <TooltipProvider delayDuration={200}>
   {@render children()}
 </TooltipProvider>

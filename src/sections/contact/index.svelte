@@ -108,7 +108,7 @@
 				<li class="">
 					<Tooltip.Root>
 						<Tooltip.Trigger>
-							<a href="##" class="text-dynamic-lg">
+ 							<a href={data.url} target="_blank" class="text-dynamic-lg">
 								<Icon
 									class="size-[1.2em] fill-muted-foreground hover:fill-hero transition-colors duration-75"
 								/>
