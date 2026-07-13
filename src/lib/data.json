@@ -38,16 +38,16 @@
 				"theme": "#63f555"
 			},
 			{
-				"name": "Cloudflare",
-				"description": "Deployment & Hosting",
-				"iconUrl": "logos/cloudflare.png",
-				"theme": "#ed7e1e"
-			},
-			{
 				"name": "Better-auth",
 				"description": "Auth Provider",
 				"iconUrl": "logos/better-auth-light.png",
 				"theme": "#ffffff"
+			},
+			{
+				"name": "Cloudflare",
+				"description": "Deployment & Hosting",
+				"iconUrl": "logos/cloudflare.png",
+				"theme": "#ed7e1e"
 			}
 		]
 	},
