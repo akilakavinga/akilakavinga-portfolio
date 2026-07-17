@@ -1,12 +1,12 @@
 <script lang="ts">
-	import TooltipProvider from '$lib/components/ui/tooltip/tooltip-provider.svelte';
+	import SEOHeader from '$lib/components/SEOHeader.svelte';
+  import TooltipProvider from '$lib/components/ui/tooltip/tooltip-provider.svelte';
 
 	let { children } = $props();
+
 </script>
 
-<svelte:head>
-  <title>Akila Kaving | Frontend Dev</title>
-</svelte:head>
+<SEOHeader />
 
 <TooltipProvider delayDuration={200}>
   {@render children()}
