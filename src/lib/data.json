@@ -1,14 +1,14 @@
 {
 	"seo": {
-		"title": "Akila Kavinga — Frontend Developer (Svelte & SvelteKit)",
+		"title": "Akila Kavinga | Frontend Developer",
 		"description": "Portfolio of Akila Kavinga, a frontend developer based in Sri Lanka specializing in Svelte, SvelteKit and TypeScript. See projects and get in touch.",
 		"image": "og_image.jpg",
 		"name": "Akila Kavinga",
 		"jobTitle": "Frontend Developer",
 		"sameAs": [
 			"https://github.com/akilakavinga",
-			"https://linkedin.com",
-			"https://x.com"
+			"https://linkedin.com/akilakavinga",
+			"https://x.com/x_akilakavinga"
 		]
 	},
 	"hero": {
@@ -112,7 +112,7 @@
 			"github": "https://github.com/akilakavinga",
 			"linkedin": "https://linkedin.com/in/akilakavinga",
 			"instagram": "https://instagram.com",
-			"twitter": "https://x.com"
+			"twitter": "https://x.com/x_akilakavinga"
 		},
 		"freelance": {
 			"title": "Freelance // Consulting",
@@ -120,11 +120,11 @@
 			"links": [
 				{
 					"label": "fiverr",
-					"url": "https://fiverr.com"
+					"url": null
 				},
 				{
 					"label": "upwork",
-					"url": null
+					"url": "https://www.upwork.com/freelancers/~013a055e6e5c0368a3"
 				},
 				{
 					"label": "freelancer",
